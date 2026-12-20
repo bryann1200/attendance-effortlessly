@@ -1,0 +1,41 @@
+{
+  "source": "code-archive",
+  "scope": "UI redesign; preserve existing Supabase per explicit user instruction",
+  "capabilities": [
+    {
+      "capability": "Original Supabase tables and queries",
+      "source": "src/lib.ts and attendance screens",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "Presentation verified in browser; original attendance payloads verified with isolated tests. Live provider remains blocked on missing public key."
+    },
+    {
+      "capability": "Duty cycles, assignment, overseer, attendance and remarks",
+      "source": "src/Duty.tsx",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "Presentation verified in browser; original attendance payloads verified with isolated tests. Live provider remains blocked on missing public key."
+    },
+    {
+      "capability": "SC sessions, filters, selection, statuses and CSV",
+      "source": "src/Events.tsx",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "Presentation verified in browser; original attendance payloads verified with isolated tests. Live provider remains blocked on missing public key."
+    },
+    {
+      "capability": "Councillor profiles, department editing, rates, history and CSV",
+      "source": "src/Members.tsx",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "Presentation verified in browser; original attendance payloads verified with isolated tests. Live provider remains blocked on missing public key."
+    },
+    {
+      "capability": "Live provider verification",
+      "source": ".env.example",
+      "outcome": "preserve",
+      "status": "blocked",
+      "next_action": "Supply VITE_SUPABASE_ANON_KEY through project environment configuration"
+    }
+  ]
+}

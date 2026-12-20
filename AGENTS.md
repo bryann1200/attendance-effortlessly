@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Attendance portal architecture
+- Keep the supplied Supabase provider, schema and database expressions unchanged; the user requested presentation-only changes.
+- Retain attendance feature logic in src/components/attendance, with the shared shell in the root layout and one TanStack route per main section, to preserve the imported app while supporting native browser navigation.

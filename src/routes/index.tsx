@@ -1,23 +1,25 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from '@tanstack/react-router'
+import { useEffect, useState } from 'react'
+import { ArrowRight, ArrowUpRight, CalendarCheck2, CalendarDays, UsersRound, Check, Clock3, HeartPulse, CircleMinus, ChevronRight, Sparkles } from 'lucide-react'
+import { usePortal } from '@/components/attendance/PortalContext'
+import { ConnectionNotice } from '@/components/attendance/PortalShell'
+import { AttendanceGuide } from '@/components/attendance/Presentation'
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+export const Route = createFileRoute('/')({
+ head: () => ({ meta: [{title:'Overview · Riverside SC'}, {name:'description',content:'Your Riverside Student Council attendance workspace. Take duty attendance, manage sessions and see your council at a glance.'}, {property:'og:title',content:'Overview · Riverside SC'}, {property:'og:description',content:'A calmer way to keep your council connected.'}, {property:'og:type',content:'website'}, {name:'twitter:card',content:'summary_large_image'}] }),
+ component: Overview,
+})
+function Overview() {
+ const { members, cycles, sessions, error, loading, reload } = usePortal()
+ const [date, setDate] = useState('YOUR COUNCIL, CONNECTED')
+ useEffect(() => { setDate(new Date().toLocaleDateString('en-SG',{weekday:'long', day:'numeric', month:'long', year:'numeric'}).toUpperCase()) }, [])
+ return <div className="overview page-enter">
+  <div className="overview-heading"><div><div className="eyebrow">{date}</div><h1>Every presence counts<span>.</span></h1><p>A little less admin. A little more together.</p></div><span className="greeting-icon"><Sparkles size={25} strokeWidth={1.5}/></span></div>
+  <div className="home-top-grid"><Link to="/duty" className="duty-feature"><div className="feature-top"><span className="feature-chip"><span/> READY WHEN YOU ARE</span><CalendarCheck2 size={24} strokeWidth={1.5}/></div><div className="feature-body"><span className="feature-eyebrow">LATE COMING DUTY</span><h2>Show up.<br/>Check in. All done.</h2><p>Your duty day, taken care of.<br/>Mark attendance in just a few taps.</p></div><div className="feature-bottom"><span>Take duty attendance <ArrowRight size={18}/></span><span className="feature-shortcut">↗</span></div><div className="feature-art" aria-hidden="true"><div className="art-ring ring-one"/><div className="art-ring ring-two"/><div className="art-check"><Check size={64} strokeWidth={2.4}/></div><div className="art-spark spark-one">✦</div><div className="art-spark spark-two">✦</div></div></Link>
+   <div className="at-glance"><div className="card-heading"><h2>Council at a glance</h2><span className="live-label">YOUR WORKSPACE</span></div><Link to="/members" className="stat-row"><span className="tile-icon blue"><UsersRound size={21}/></span><span className="stat-label">Councillors<small>One council. Many voices.</small></span><b>{loading || error ? '—' : members.length}</b><ChevronRight size={15}/></Link><Link to="/duty" className="stat-row"><span className="tile-icon purple"><CalendarCheck2 size={21}/></span><span className="stat-label">Duty cycles<small>Showing up, week by week.</small></span><b>{cycles ?? '—'}</b><ChevronRight size={15}/></Link><Link to="/events" className="stat-row"><span className="tile-icon orange"><CalendarDays size={21}/></span><span className="stat-label">SC sessions<small>Better when we’re together.</small></span><b>{sessions ?? '—'}</b><ChevronRight size={15}/></Link></div>
+  </div>
+  <div className="section-label"><h2>Right where you need it</h2><span>LESS SEARCHING, MORE DOING</span></div><div className="quick-actions"><Link to="/events" className="quick-card"><span className="tile-icon purple"><CalendarDays size={23}/></span><ArrowUpRight className="quick-arrow" size={18}/><h3>SC sessions</h3><p>Meetings, events, and<br/>everything in between.</p><span className="quick-link">Manage sessions <ArrowRight size={14}/></span></Link><Link to="/members" className="quick-card"><span className="tile-icon blue"><UsersRound size={23}/></span><ArrowUpRight className="quick-arrow" size={18}/><h3>Your councillors</h3><p>Know your people.<br/>See how they’re showing up.</p><span className="quick-link">Meet the council <ArrowRight size={14}/></span></Link><div className="attendance-key"><span className="key-eyebrow">A QUICK REFRESHER</span><h3>Four statuses. Zero guesswork.</h3><div className="key-items"><span><i className="key-dot present"><Check size={11}/></i>Present</span><span><i className="key-dot late"><Clock3 size={11}/></i>Late</span><span><i className="key-dot absent"><CircleMinus size={11}/></i>Absent</span><span><i className="key-dot mc"><HeartPulse size={11}/></i>MC</span></div><p>Mark each councillor, add a remark<br/>if needed, and you’re good to go.</p></div></div>
+  <div className="home-lower-grid"><section className="schedule-panel"><div className="card-heading"><h2>Your attendance, in three steps</h2><Link to="/duty">View duties <ArrowRight size={14}/></Link></div><AttendanceGuide/></section><section className="reminder-panel"><span className="reminder-icon"><HeartPulse size={22} strokeWidth={1.7}/></span><div className="key-eyebrow">A LITTLE REMINDER</div><h3>It’s not just<br/>a tick on a list.</h3><p>It’s being there for your team.<br/>Thanks for making it count.</p><div className="reminder-bottom"><span className="mini-avatars"><i>R</i><i>S</i><i>C</i></span><span>Better together.</span></div></section></div>
+  <ConnectionNotice/>{error && !loading && <div className="home-error"><span>{members.length ? 'Some records could not be loaded.' : 'Your live council totals will appear once connected.'}</span><button onClick={reload}>Refresh</button></div>}
+ </div>
 }
