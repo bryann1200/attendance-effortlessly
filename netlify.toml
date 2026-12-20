@@ -1,0 +1,5 @@
+# The app builds with Nitro, which auto-detects Netlify and emits static assets
+# to `dist/` (server code goes to `.netlify/functions-internal/`).
+[build]
+  command = "bun run build"
+  publish = "dist"
