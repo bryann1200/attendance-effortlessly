@@ -1,12 +1,10 @@
-import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { useCallback, useEffect, useState } from 'react'
+import { supabase } from '@/integrations/supabase/client'
 
-export const supabaseUrl = import.meta.env['VITE_SUPABASE_URL'] || 'https://zvolgtrwquxfwfkygnfp.supabase.co'
-export const connected = Boolean(import.meta.env['VITE_SUPABASE_ANON_KEY'] && import.meta.env['VITE_SUPABASE_ANON_KEY'] !== 'paste-your-anon-public-key-here')
-// Keep the original provider; without a public key, fail explicitly instead of creating fake records.
-export const db: SupabaseClient = connected
-  ? createClient(supabaseUrl, import.meta.env['VITE_SUPABASE_ANON_KEY'])
-  : new Proxy({} as SupabaseClient, { get() { throw new Error('The Supabase public key is not configured. Your existing data has not been changed.') } })
+export const connected = true
+// Use the project's existing Supabase client (publishable key managed by the integration).
+export const db = supabase as unknown as SupabaseClient
 export type ID = string | number
 export type Member = { id: ID; name: string; class: string; sec: number; dept: string; exco: boolean }
 export type Cycle = { id: ID; label: string; month: number; year: number; day_of_week: string }
