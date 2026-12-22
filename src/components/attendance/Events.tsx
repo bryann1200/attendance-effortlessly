@@ -1,4 +1,5 @@
 import { LoadState } from './Presentation'
+import GlassSelector from './GlassSelector'
 import { useState } from 'react'
 import { db, ok, useAsync, Member, Session, Att, STATUSES, EVENT_TYPES, DEPTS, today, fmt, downloadCsv } from './lib'
 
@@ -94,8 +95,8 @@ function Form({ session, members, initial, done }: { session: Session; members: 
         <div className="bar"><button className="b grey" onClick={() => setAll(true)}>Select all shown ({shown.length})</button><button className="b grey" onClick={() => setAll(false)}>Clear shown</button></div>
         {shown.map((m) => { const k = String(m.id), on = k in map; return (
           <div key={k} className={'row attendance-member' + (on ? ' on' : '')} role="checkbox" aria-checked={on} tabIndex={0} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(m) } }} onClick={() => toggle(m)}>
-            <span><b>{on ? '✓ ' : ''}{m.name}</b><br /><small>{m.class} · {m.dept}</small></span>
-            {on && <span className="seg" onClick={(e) => e.stopPropagation()}>{STATUSES.map((s) => <button aria-pressed={map[k] === s} data-status={s} key={s} className={map[k] === s ? 'sel' : ''} onClick={() => setMap({ ...map, [k]: s })}>{s}</button>)}</span>}
+            <span className="attendance-member-details"><b>{on ? '✓ ' : ''}{m.name}</b><small>{m.class} · {m.dept}</small></span>
+            {on && <GlassSelector label="Attendance status" statuses choices={STATUSES.map(s => ({ value: s, label: s }))} value={map[k] ?? null} onChange={s => setMap(p => ({ ...p, [k]: s }))} />}
           </div>
         ) })}
       </div>

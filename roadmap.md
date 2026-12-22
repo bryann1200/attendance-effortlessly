@@ -6,3 +6,6 @@
 
 - [x] Apply restrained glass materials without changing layout or logic.
 - [x] Verify themes, controls, motion and transparency fallbacks.
+
+- [ ] Improve session name spacing and draggable glass selectors.
+- [ ] Verify dragging, cancellation, spacing and existing attendance saves.

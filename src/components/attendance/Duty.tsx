@@ -2,6 +2,7 @@ import { LoadState } from './Presentation'
 import { useState } from 'react'
 import { db, ok, useAsync, Member, Cycle, Slot, Att, ID, MONTHS, DAYS, STATUSES, datesOf, fmt, downloadCsv } from './lib'
 import Picker from './Picker'
+import GlassSelector from './GlassSelector'
 
 export default function Duty({ members }: { members: Member[] }) {
   const [view, setView] = useState<'list' | 'new' | 'cycle'>('list')
@@ -68,9 +69,7 @@ function NewCycle({ members, done }: { members: Member[]; done: () => void }) {
       <div className="card">
         <h2>Step 2 — Assign councillors ({picked.length}/4)</h2>
         <Picker members={members} selected={picked} onToggle={toggle} max={4} />
-        {picked.length > 0 && <><p className="muted">Who is overseeing?</p><div className="seg">
-          {picked.map((id) => <button key={String(id)} className={overseer === id ? 'sel' : ''} onClick={() => setOverseer(overseer === id ? null : id)}>{overseer === id ? '★ ' : ''}{members.find((m) => m.id === id)?.name.split(' ')[0]}</button>)}
-        </div></>}
+        {picked.length > 0 && <><p className="muted">Who is overseeing?</p><GlassSelector label="Who is overseeing?" value={overseer === null ? null : String(overseer)} choices={picked.map(id => ({ value: String(id), label: `${overseer === id ? '★ ' : ''}${members.find(m => m.id === id)?.name.split(' ')[0] ?? ''}` }))} onChange={value => { const id = picked.find(id => String(id) === value); if (id !== undefined) setOverseer(overseer === id ? null : id) }} /></>}
       </div>
       <button className="b red" disabled={busy || !picked.length} onClick={save}>{busy ? 'Saving…' : 'Create cycle'}</button>
     </div>
@@ -128,7 +127,7 @@ function Mark({ slot, members, att, done }: { slot: Slot; members: Member[]; att
       {slot.member_ids.map((id) => { const k = String(id); return (
         <div key={k} className="card">
           <b>{members.find((m) => m.id === id)?.name}{slot.overseer_id === id ? ' ★ Overseer' : ''}</b>
-          <div className="seg" role="group" aria-label="Attendance status">{STATUSES.map((s) => <button aria-pressed={st[k] === s} data-status={s} key={s} className={st[k] === s ? 'sel' : ''} onClick={() => setSt({ ...st, [k]: s })}>{s}</button>)}</div>
+          <GlassSelector label="Attendance status" statuses choices={STATUSES.map(s => ({ value: s, label: s }))} value={st[k] ?? null} onChange={s => setSt(p => ({ ...p, [k]: s }))} />
           <input aria-label="Remarks (optional)" placeholder="Remarks (optional)" value={rm[k]} onChange={(e) => setRm({ ...rm, [k]: e.target.value })} />
         </div>
       ) })}

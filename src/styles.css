@@ -251,3 +251,51 @@
  .quiet-home,.quiet-appearance,.quiet-theme-options button,.invite-card,.invite-pagination button,
  .minimal-portal .attendance-screen :is(.b,.seg button) {transition:none!important;scale:1!important;translate:none!important}
 }
+
+/* Names keep their own space; status controls never squeeze them. */
+.minimal-portal .attendance-screen .attendance-member {
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,310px);
+ gap:14px 22px;padding:20px 12px;align-items:center;
+}
+.minimal-portal .attendance-screen .attendance-member-details {min-width:0}
+.attendance-member-details b {display:block;line-height:1.4;overflow-wrap:anywhere}
+.attendance-member-details small {display:block;margin-top:5px;line-height:1.5}
+.minimal-portal .attendance-screen .attendance-member:not(.on) {grid-template-columns:minmax(0,1fr)}
+
+/* One glass lens travels continuously under equal-width choices. */
+.glass-selector,.minimal-portal .attendance-screen .seg.glass-selector {
+ display:flex;position:relative;isolation:isolate;flex-wrap:nowrap;gap:0;
+ min-width:0;padding:4px;border-radius:999px;touch-action:pan-y;user-select:none;
+ background:var(--liquid-shine),var(--liquid-fill);border:1px solid var(--liquid-edge);
+ box-shadow:var(--liquid-shadow);backdrop-filter:blur(24px) saturate(165%);
+}
+.glass-selector.quiet-theme-options {margin-top:12px}
+.glass-selector-thumb {
+ position:absolute;z-index:0;pointer-events:none;left:4px;top:4px;bottom:4px;
+ width:calc((100% - 8px) / var(--glass-count));border-radius:inherit;
+ background:var(--liquid-shine),var(--liquid-selection);border:1px solid var(--liquid-edge);
+ box-shadow:var(--liquid-shadow);backdrop-filter:blur(24px) saturate(175%);
+ transform:translateX(calc(var(--glass-position) * 100%));
+ transition:transform .32s var(--liquid-spring),opacity .15s ease;
+}
+.glass-selector[data-has-selection="false"] .glass-selector-thumb {opacity:0}
+.glass-selector[data-dragging="true"] .glass-selector-thumb {transition:none}
+.glass-selector button,.minimal-portal .attendance-screen .glass-selector button,
+.minimal-portal .attendance-screen .glass-selector button.sel,
+.minimal-portal .attendance-screen .glass-selector button[aria-pressed="true"],
+.glass-selector.quiet-theme-options button[aria-pressed="true"] {
+ position:relative;z-index:1;flex:1 1 0;min-width:0;min-height:43px;
+ padding:8px 6px;border:0;border-radius:999px;background:transparent;box-shadow:none;
+ color:var(--invite-ink);line-height:1.3;overflow-wrap:anywhere;touch-action:pan-y;
+}
+.glass-selector button[aria-pressed="true"] {font-weight:650}
+.glass-selector[data-dragging="true"] button {transform:none;scale:1}
+@media(max-width:760px) {
+ .minimal-portal .attendance-screen .attendance-member {grid-template-columns:minmax(0,1fr);gap:13px;padding:18px 10px}
+ .minimal-portal .attendance-screen .attendance-member .seg {width:100%}
+}
+@media(prefers-reduced-motion:reduce) {.glass-selector-thumb {transition:none}}
+@media(prefers-reduced-transparency:reduce) {
+ .glass-selector,.minimal-portal .attendance-screen .seg.glass-selector,.glass-selector-thumb {backdrop-filter:none;background-image:none}
+ .glass-selector-thumb {background:var(--liquid-press)}
+}
