@@ -106,3 +106,148 @@
 .quiet-theme-options button[aria-pressed=true]{background:var(--secondary);color:var(--foreground);border-color:var(--muted-foreground)}
 .quiet-connection{font-size:12px;color:var(--muted-foreground);margin-top:30px}
 @media(max-width:760px){.minimal-header{padding:env(safe-area-inset-top) 24px 0;min-height:76px}.minimal-main{padding:23px 24px 55px}.minimal-portal .attendance-screen .bar{display:flex;flex-wrap:wrap;gap:13px;align-items:center;margin-bottom:23px}.minimal-portal .attendance-screen .bar>h2{font-size:25px;flex:1;min-width:150px;letter-spacing:-.8px}.minimal-portal .attendance-screen .bar>button:first-child:not(:last-child){flex-basis:100%;justify-content:flex-start;padding-left:0;margin-bottom:2px;min-height:40px;background:transparent}.minimal-portal .attendance-screen .bar>h2:first-child{flex-basis:auto}.minimal-portal .attendance-screen .card{padding:23px 20px;border-radius:25px}.minimal-portal .attendance-screen .card h2{font-size:16px;letter-spacing:-.2px}.minimal-portal .attendance-screen .card.row{padding:21px 20px}.minimal-portal .attendance-screen .b{font-size:12px;min-height:45px;padding:11px 14px}.minimal-portal .attendance-screen>div>button.b:last-child{position:static;box-shadow:none;margin-top:7px;border-radius:16px;min-height:52px;font-size:14px}.minimal-portal .load-state{padding:37px 23px}.minimal-portal .attendance-screen input,.minimal-portal .attendance-screen select,.minimal-portal .attendance-screen textarea{font-size:16px}.minimal-portal .attendance-screen .card .bar>b{font-size:13px}.minimal-portal .attendance-screen .card .bar>button:first-child:not(:last-child){flex-basis:auto}.minimal-portal .attendance-screen .row .seg{width:100%}}
+
+/* Liquid Glass is reserved for floating controls; records stay quiet and opaque.
+   Use standard backdrop-filter: the production CSS pipeline adds Safari prefixes. */
+:root {
+ --liquid-fill:oklch(1 0 0 / .58);
+ --liquid-solid:oklch(.975 .008 274);
+ --liquid-edge:oklch(1 0 0 / .76);
+ --liquid-highlight:oklch(1 0 0 / .92);
+ --liquid-shadow:0 8px 28px oklch(.28 .055 274 / .09),0 2px 6px oklch(.28 .055 274 / .035),inset 0 1px 0 var(--liquid-highlight);
+ --liquid-shine:linear-gradient(165deg,oklch(1 0 0 / .45),transparent 38%,transparent 72%,oklch(1 0 0 / .12));
+ --liquid-press:oklch(.91 .03 274 / .7);
+ --liquid-spring:cubic-bezier(.22,1.3,.36,1);
+ --liquid-focus:oklch(.48 .15 274);
+ --liquid-primary:oklch(.348 .116 274 / .9);
+ --liquid-primary-ink:oklch(.99 .002 274);
+ --liquid-selection:oklch(.94 .025 274 / .92);
+ --liquid-content:oklch(1 0 0 / .94);
+}
+.dark {
+ --liquid-fill:oklch(.26 .024 274 / .66);
+ --liquid-solid:oklch(.25 .024 274);
+ --liquid-edge:oklch(1 0 0 / .16);
+ --liquid-highlight:oklch(1 0 0 / .26);
+ --liquid-shadow:0 8px 28px oklch(0 0 0 / .25),0 2px 6px oklch(0 0 0 / .15),inset 0 1px 0 var(--liquid-highlight);
+ --liquid-shine:linear-gradient(165deg,oklch(1 0 0 / .1),transparent 38%,transparent 72%,oklch(1 0 0 / .025));
+ --liquid-press:oklch(.34 .035 274 / .85);
+ --liquid-focus:oklch(.78 .105 274);
+ --liquid-primary:oklch(.77 .105 274 / .92);
+ --liquid-primary-ink:oklch(.19 .04 274);
+ --liquid-selection:oklch(.35 .045 274 / .96);
+ --liquid-content:oklch(.215 .018 274 / .96);
+}
+.minimal-portal {
+ --primary:var(--brand-navy);
+ --muted-foreground:oklch(.43 .025 274);
+ background:var(--invite-backdrop);
+ background-attachment:fixed;
+}
+.dark .minimal-portal {--primary:var(--brand-navy);--muted-foreground:oklch(.77 .018 274)}
+.minimal-header {
+ background:var(--liquid-shine),var(--liquid-fill);
+ border-radius:32px;
+ box-shadow:var(--liquid-shadow),inset 0 0 0 1px var(--liquid-edge);
+ backdrop-filter:blur(28px) saturate(165%);
+}
+/* Shared shape-bound shine avoids overlays over labels and input text. */
+.minimal-portal .attendance-screen :is(.b,.seg,input,select,textarea),
+.quiet-home,.quiet-appearance,.quiet-theme-options button,.appearance-dialog,
+[data-radix-popper-content-wrapper] > [role="menu"],[data-radix-popper-content-wrapper] > [role="listbox"],[role="dialog"][data-state],
+[data-radix-popper-content-wrapper] > [data-state] {
+ background:var(--liquid-shine),var(--liquid-fill);
+ border:1px solid var(--liquid-edge);
+ box-shadow:var(--liquid-shadow);
+ backdrop-filter:blur(24px) saturate(165%);
+ color:var(--invite-ink);
+}
+.quiet-home,.quiet-appearance,
+.minimal-portal .attendance-screen .b,
+.quiet-theme-options button {
+ border-radius:999px;
+ transition:scale .32s var(--liquid-spring),translate .32s var(--liquid-spring),box-shadow .25s ease,background-color .25s ease;
+}
+.quiet-home,.quiet-appearance {padding-inline:14px}
+.minimal-portal .attendance-screen .b:not(.grey) {
+ background:var(--liquid-shine),var(--liquid-primary);
+ color:var(--liquid-primary-ink);
+}
+.minimal-portal .attendance-screen .b.grey,
+.minimal-portal .attendance-screen .card.row .b.grey:last-child {
+ background:var(--liquid-shine),var(--liquid-fill);
+ color:var(--invite-ink);
+}
+.minimal-portal .attendance-screen :is(input,select,textarea) {border-radius:22px}
+.minimal-portal .attendance-screen input::placeholder,
+.minimal-portal .attendance-screen textarea::placeholder {color:var(--muted-foreground);opacity:1}
+.minimal-portal .attendance-screen .seg {border-radius:999px}
+.minimal-portal .attendance-screen .seg button {
+ border-radius:999px;
+ color:var(--invite-ink);
+ transition:scale .32s var(--liquid-spring),background-color .25s ease,box-shadow .25s ease;
+}
+.minimal-portal .attendance-screen .seg button.sel,
+.minimal-portal .attendance-screen .seg button[aria-pressed="true"],
+.quiet-theme-options button[aria-pressed="true"] {
+ background:var(--liquid-shine),var(--liquid-selection);
+ color:var(--invite-ink);
+ box-shadow:var(--liquid-shadow);
+ border-color:var(--liquid-edge);
+}
+.appearance-dialog {border-radius:32px;color:var(--invite-ink)}
+.appearance-dialog :is(h2,p) {color:var(--invite-ink)}
+[role="dialog"][data-state] {border-radius:32px}
+[data-radix-popper-content-wrapper] > [role="menu"],[data-radix-popper-content-wrapper] > [role="listbox"],[data-radix-popper-content-wrapper] > [data-state] {border-radius:22px}
+.minimal-portal .attendance-screen .card,
+.minimal-portal .attendance-screen .card.row,
+.minimal-portal .load-state,
+.minimal-portal .loading-state,
+.minimal-portal .attendance-screen .list {
+ background:var(--liquid-content);
+ box-shadow:0 4px 20px color-mix(in oklch,var(--invite-ink) 4%,transparent);
+}
+.invite-card {backdrop-filter:blur(28px) saturate(165%)}
+.invite-card,.invite-pagination button {transition:scale .32s var(--liquid-spring)}
+/* Keep the deck's existing position and opening animation intact. */
+.invite-card {transition:left .65s cubic-bezier(.22,.8,.24,1),top .65s cubic-bezier(.22,.8,.24,1),width .65s cubic-bezier(.22,.8,.24,1),height .65s cubic-bezier(.22,.8,.24,1),padding .65s cubic-bezier(.22,.8,.24,1),border-radius .65s cubic-bezier(.22,.8,.24,1),transform .35s cubic-bezier(.2,.75,.25,1),box-shadow .3s ease,scale .32s var(--liquid-spring)}
+:where(.quiet-home,.quiet-appearance,.quiet-theme-options button,.invite-card,.invite-pagination button):focus-visible,
+.minimal-portal .attendance-screen :is(button,input,select,textarea):focus-visible {
+ outline:2px solid var(--liquid-focus);
+ outline-offset:3px;
+}
+@media(hover:hover) and (pointer:fine) {
+ .quiet-home:hover,.quiet-appearance:hover,.quiet-theme-options button:hover,
+ .minimal-portal .attendance-screen .b:not(:disabled):hover {translate:0 -1px;box-shadow:var(--liquid-shadow),0 5px 18px color-mix(in oklch,var(--brand-navy) 10%,transparent)}
+ .invite-card:hover {scale:1.012}
+}
+.quiet-home:active,.quiet-appearance:active,.quiet-theme-options button:active,
+.invite-card:active,.invite-pagination button:active,
+.minimal-portal .attendance-screen .b:not(:disabled):active,
+.minimal-portal .attendance-screen .seg button:active {scale:.97;translate:0 0}
+.minimal-portal .attendance-screen .b:disabled {opacity:.55;scale:1;translate:none}
+@media(max-width:760px) {
+ .minimal-portal .attendance-screen .bar>button:first-child:not(:last-child) {
+  background:var(--liquid-shine),var(--liquid-fill);
+  padding-left:14px;
+ }
+ .minimal-portal .attendance-screen>div>button.b:last-child {border-radius:999px;box-shadow:var(--liquid-shadow)}
+}
+@supports not (backdrop-filter:blur(1px)) {
+ :root {--liquid-fill:var(--liquid-solid);--glass-surface:var(--liquid-solid)}
+}
+@media(prefers-reduced-transparency:reduce) {
+ :root,.dark {--liquid-fill:var(--liquid-solid);--liquid-content:var(--card);--glass-surface:var(--liquid-solid)}
+ .minimal-header,.invite-card,.quiet-home,.quiet-appearance,.quiet-theme-options button,.appearance-dialog,
+ .minimal-portal .attendance-screen :is(.b,.seg,input,select,textarea),
+ [data-radix-popper-content-wrapper] > [role="menu"],[data-radix-popper-content-wrapper] > [role="listbox"],[role="dialog"][data-state],[data-radix-popper-content-wrapper] > [data-state] {backdrop-filter:none;background-image:none}
+ .invite-duty {background:var(--invite-blue-mid)}
+ .invite-sessions {background:var(--invite-peach-mid)}
+ .invite-councillors {background:var(--invite-sage-mid)}
+ .invite-card::before {display:none}
+ .minimal-portal,.deck-portal,.invite-home {background:var(--invite-paper)}
+}
+@media(prefers-reduced-motion:reduce) {
+ .quiet-home,.quiet-appearance,.quiet-theme-options button,.invite-card,.invite-pagination button,
+ .minimal-portal .attendance-screen :is(.b,.seg button) {transition:none!important;scale:1!important;translate:none!important}
+}
